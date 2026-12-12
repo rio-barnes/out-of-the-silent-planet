@@ -23,7 +23,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Refresh published observations
-        if: github.event_name != 'push'
         run: python tools/update_market_data.py
       - name: Assemble approved public portal files and Watchfloor
         run: python tools/build_pages.py
