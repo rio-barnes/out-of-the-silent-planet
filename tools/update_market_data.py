@@ -1,6 +1,7 @@
 """Refresh series independently, retain prior observations, and verify critical date joins."""
 import json
 import tempfile
+import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -17,6 +18,19 @@ def download_series(key, today):
     import io
     import math
     import re
+    api_key = os.environ.get("FRED_API_KEY")
+    if api_key:
+        params = urlencode({"series_id": key, "api_key": api_key, "file_type": "json",
+                            "observation_start": (today-timedelta(days=425)).isoformat(),
+                            "observation_end": today.isoformat()})
+        try:
+            with urlopen("https://api.stlouisfed.org/fred/series/observations?" + params, timeout=12) as response:
+                observations = json.load(response)["observations"]
+            result = {row["date"]: float(row["value"]) for row in observations if row["value"] != "."}
+            if result:
+                return result
+        except (OSError, ValueError, KeyError):
+            print(f"{key}: authenticated feed unavailable")
     # FRED's static table download is served separately from its graph exporter.
     table_request = Request(f"https://fred.stlouisfed.org/data/{key}.txt",
                             headers={"User-Agent": "EconomicWatchfloor/3"})
