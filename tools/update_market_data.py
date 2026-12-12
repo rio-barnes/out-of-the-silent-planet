@@ -111,9 +111,14 @@ def refresh(path=DATA, fetch=download_series):
         return key, {}
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows = dict(pool.map(get, snapshot["series"]))
-    missing = {key for key, values in rows.items() if not values}
-    if missing:
-        rows.update(direct_rates(today, missing))
+    needs_source_check = set()
+    for key, values in rows.items():
+        latest_saved = max(day for day, _ in snapshot["series"][key]["observations"])
+        if max(values, default="") < latest_saved:
+            needs_source_check.add(key)
+    if needs_source_check:
+        for key, source_rows in direct_rates(today, needs_source_check).items():
+            rows[key].update(source_rows)
     updated = merge(snapshot, rows, today)
     for group in (["SOFR","IORB"], ["DGS10","DFII10"],
                   ["DGS1MO","DGS3MO","DGS1","DGS2","DGS5","DGS10","DGS30"]):
