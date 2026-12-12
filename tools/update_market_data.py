@@ -16,10 +16,25 @@ def download_series(key, today):
     import csv
     import io
     import math
+    import re
+    # FRED's static table download is served separately from its graph exporter.
+    table_request = Request(f"https://fred.stlouisfed.org/data/{key}.txt",
+                            headers={"User-Agent": "EconomicWatchfloor/3"})
+    try:
+        with urlopen(table_request, timeout=8) as response:
+            table = response.read().decode("utf-8-sig")
+        result = {}
+        for day, raw in re.findall(r"(?m)^\s*(\d{4}-\d{2}-\d{2})\s+(-?\d+(?:\.\d+)?)\s*$", table):
+            if (today-timedelta(days=425)).isoformat() <= day <= today.isoformat():
+                result[day] = float(raw)
+        if result:
+            return result
+    except (OSError, ValueError):
+        pass
     params = urlencode(dict(id=key, cosd=today-timedelta(days=425), coed=today))
     req = Request("https://fred.stlouisfed.org/graph/fredgraph.csv?"+params,
                   headers={"User-Agent":"EconomicWatchfloor/3"})
-    with urlopen(req, timeout=35) as response:
+    with urlopen(req, timeout=10) as response:
         reader = csv.DictReader(io.StringIO(response.read().decode("utf-8-sig")))
         result = {}
         for row in reader:
@@ -42,7 +57,7 @@ def refresh(path=DATA, fetch=download_series):
             except (OSError, ValueError, KeyError) as error:
                 print(f"{key}: attempt {attempt+1} failed ({type(error).__name__})")
         return key, {}
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         rows = dict(pool.map(get, snapshot["series"]))
     updated = merge(snapshot, rows, today)
     for group in (["SOFR","IORB"], ["DGS10","DFII10"],
