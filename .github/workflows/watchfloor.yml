@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Refresh published observations
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python tools/update_market_data.py
       - name: Assemble approved public portal files and Watchfloor
         run: python tools/build_pages.py
