@@ -47,18 +47,59 @@ def download_series(key, today):
             result[row.get("observation_date") or row["DATE"]] = number
         return result
 
+def direct_rates(today, missing):
+    """Use Treasury and New York Fed observations when the FRED feed is unavailable."""
+    from xml.etree import ElementTree
+
+    yields = {"DGS1MO": "BC_1MONTH", "DGS3MO": "BC_3MONTH", "DGS1": "BC_1YEAR",
+              "DGS2": "BC_2YEAR", "DGS5": "BC_5YEAR", "DGS10": "BC_10YEAR",
+              "DGS30": "BC_30YEAR"}
+    result = {}
+    for feed, columns in (("daily_treasury_yield_curve", yields),
+                          ("daily_treasury_real_yield_curve", {"DFII10": "TC_10YEAR"})):
+        wanted = missing.intersection(columns)
+        if not wanted:
+            continue
+        params = urlencode({"data": feed, "field_tdr_date_value": today.year})
+        url = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?" + params
+        try:
+            with urlopen(url, timeout=15) as response:
+                root = ElementTree.parse(response)
+            for row in root.findall(".//{*}properties"):
+                day = row.findtext("{*}NEW_DATE", "")[:10]
+                if not day:
+                    continue
+                for key in wanted:
+                    value = row.findtext("{*}" + columns[key])
+                    if value:
+                        result.setdefault(key, {})[day] = float(value)
+        except (OSError, ValueError, ElementTree.ParseError) as exc:
+            print(f"Treasury {feed}: {exc}")
+    for key, feed in (("SOFR", "secured/sofr"), ("DFF", "unsecured/effr")):
+        if key not in missing:
+            continue
+        try:
+            with urlopen(f"https://markets.newyorkfed.org/api/rates/{feed}/last/10.json", timeout=15) as response:
+                rates = json.load(response)["refRates"]
+            result[key] = {r["effectiveDate"]: float(r["percentRate"]) for r in rates}
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"New York Fed {key}: {exc}")
+    return result
+
 def refresh(path=DATA, fetch=download_series):
     snapshot = json.loads(path.read_text())
     today = datetime.now(ZoneInfo("America/New_York")).date()
     def get(key):
-        for attempt in range(2):
-            try:
-                return key, fetch(key, today)
-            except (OSError, ValueError, KeyError) as error:
-                print(f"{key}: attempt {attempt+1} failed ({type(error).__name__})")
+        try:
+            return key, fetch(key, today)
+        except (OSError, ValueError, KeyError) as error:
+            print(f"{key}: FRED download failed ({error})")
         return key, {}
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows = dict(pool.map(get, snapshot["series"]))
+    missing = {key for key, values in rows.items() if not values}
+    if missing:
+        rows.update(direct_rates(today, missing))
     updated = merge(snapshot, rows, today)
     for group in (["SOFR","IORB"], ["DGS10","DFII10"],
                   ["DGS1MO","DGS3MO","DGS1","DGS2","DGS5","DGS10","DGS30"]):
