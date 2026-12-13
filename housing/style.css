@@ -8,3 +8,7 @@
 #history h3,#market>.analysis-panel h3{margin:8px 0}
 .save-controls{flex-wrap:wrap}
 .save-controls [hidden]{display:none}
+
+.portal-home{display:inline-block;color:var(--green);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:10px 0;margin-top:12px}
+.research .portal-home{margin:0 0 10px}
+.portal-home:hover,.portal-home:focus-visible{color:var(--ink)}

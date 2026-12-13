@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Treasury yields and the rent-or-buy decision | Housing Compass</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ps3.css"><script defer src="model.js"></script><script defer src="ps3.js"></script></head>
 <body><header><a class="brand" href="./">Housing Compass</a><nav aria-label="Research"><a href="#treasury">Treasury history</a><a href="#housing">Housing replay</a><a href="#fit">Regression</a></nav></header>
-<main class="research"><p class="eyebrow">QUANT FINANCE · PS3</p><h1>Treasury yields and the<br>rent-or-buy decision</h1><p class="intro-copy">How did the projected advantage of renting change as Treasury and mortgage rates moved? Replay the same seven-year decision under historical market conditions.</p>
+<main class="research">
+<a class="portal-home" href="../">← Out of the Silent Planet</a>
+<p class="eyebrow">QUANT FINANCE · PS3</p><h1>Treasury yields and the<br>rent-or-buy decision</h1><p class="intro-copy">How did the projected advantage of renting change as Treasury and mortgage rates moved? Replay the same seven-year decision under historical market conditions.</p>
 <p id="load-status" role="status">Loading historical observations…</p>
 <section id="treasury" class="research-panel"><h2>Treasury duration and term premium</h2><p>Modified duration measures the price sensitivity of a hypothetical Treasury note with 10 years remaining and a fixed 4% coupon paid semiannually. Each month uses the last available 10-year Treasury yield as the note’s yield to maturity.</p><div id="treasury-chart"></div></section>
 <section id="housing" class="research-panel"><h2>Historical rent-versus-buy replay</h2><label>Housing market<select id="research-market"></select></label><p>Each month starts a fresh seven-year projection. Positive values favor renting. The overlay aligns the modeled dollar advantage with the 10-year term premium.</p><div id="housing-chart"></div></section>
