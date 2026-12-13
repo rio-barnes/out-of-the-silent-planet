@@ -5,7 +5,7 @@ m=calculate({...p,down:100});assert.equal(m.payment,0);assert.equal(m.selected.r
 m=calculate({...p,rate:6,term:30,years:30});assert(Math.abs(m.payment-719.46063)<.001);assert(m.selected.balance<.0001);
 m=calculate({...p,down:100,rent:0,deposit:2000,invest:0,years:5});assert.equal(m.selected.buy,m.selected.rent);
 const a=calculate(p).selected,b=calculate({...p,shock:15000}).selected;assert.equal((b.buy-b.rent)-(a.buy-a.rent),-15000);
-const d=require('../_site/housing/market-data.json');assert(d.markets.length>500);for(let x of d.markets){assert(x.home.length>1&&x.rent.length>=24);assert(x.home.every(v=>Number.isFinite(v[1])&&v[1]>0));}assert(d.rates.every(v=>Number.isFinite(v[1])));console.log('PASS: zero-rate and cash purchases, amortization, equal capital/deposit accounting, repair sensitivity, and market-data integrity.');
+const d=require('../_site/housing/market-data.json');assert(d.markets.length>=500);for(let x of d.markets){assert(x.home.length>1&&x.rent.length>=24);assert(x.home.every(v=>Number.isFinite(v[1])&&v[1]>0));}assert(d.rates.every(v=>Number.isFinite(v[1])));console.log('PASS: zero-rate and cash purchases, amortization, equal capital/deposit accounting, repair sensitivity, and market-data integrity.');
 const va={...p,financing:'va',vaStatus:'first',vaFeePayment:'finance',rate:6,pmi:5};
 let v=calculate(va);assert.equal(v.fundingFee,2580);assert.equal(v.loan,122580);assert.equal(v.buyStart,0);
 let noPmi=calculate({...va,pmi:0});assert.equal(v.firstBuy,noPmi.firstBuy);
