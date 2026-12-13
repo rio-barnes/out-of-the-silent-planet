@@ -17,3 +17,6 @@ for name in files:
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, dest)
 shutil.copytree(root / "watchfloor", out / "watchfloor", dirs_exist_ok=True)
+
+from housing_data import publish
+publish(out)

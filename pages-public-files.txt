@@ -6,3 +6,12 @@ library/books.js
 library/library.css
 library/library.js
 library/additions.json
+housing/index.html
+housing/app.js
+housing/style.css
+housing/model.js
+housing/ps3.js
+housing/ps3.css
+housing/ps3.html
+housing/treasury-data.json
+housing/extras.js
