@@ -5,3 +5,4 @@ library/index.html
 library/books.js
 library/library.css
 library/library.js
+library/additions.json
