@@ -74,7 +74,17 @@ window.onresize=draw
 function compare(n){comparison=n+1;render()}
 function treasury(){return `<section class="panel"><div class="row"><h2>Treasury yield curve</h2>${tabs(['1 day ago','1 month ago'],comparison-1,'compare')}</div><p><span style="color:var(--ink)">━ ${curveDates[0]}</span> &nbsp; <span style="color:var(--gold)">━ ${curveDates[comparison]}</span></p><div class="chart" id="curve"></div><p>The 10-year minus the 2-year spread is ${Math.round((rates[0][5]-rates[0][3])*100)} bp. It was ${Math.round((rates[comparison][5]-rates[comparison][3])*100)} bp on ${curveDates[comparison]}.</p><details><summary>View exact yields</summary>${curve.map((s,i)=>pair(s,rates[0][i].toFixed(2)+'% vs. '+rates[comparison][i].toFixed(2)+'%')).join('')}</details></section>`}
 function calendar(){
- return '<section class="panel"><h2>What to watch</h2><p>December 11 edition · Eastern time</p>'+pair('Dec 15 · 8:30 AM','Producer Price Index')+pair('Dec 16 · 10:00 AM','Employer costs for employee compensation')+pair('Dec 17 · 8:30 AM','Import and export prices')+'<a href="https://www.bls.gov/schedule/2026/12_sched_list.htm">BLS release calendar</a></section>'
+ const parts = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', year:'numeric', month:'2-digit'}).formatToParts(new Date())
+ const part = type => parts.find(p => p.type === type).value
+ const url = 'https://www.bls.gov/schedule/'+part('year')+'/'+part('month')+'_sched.htm'
+ const upcoming = (feed.calendar || []).filter(event => Date.parse(event.at) >= Date.now()).slice(0,3)
+ const format = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
+ const rows = upcoming.map(event => {
+   const label = document.createElement('span')
+   label.textContent = event.title
+   return pair(format.format(new Date(event.at)), label.innerHTML)
+ }).join('')
+ return '<section class="panel"><h2>What to watch</h2><p>Upcoming releases · Eastern time</p>'+rows+'<p><a href="'+url+'">This month at BLS</a></p><a href="https://www.bea.gov/news/schedule">BEA release schedule</a></section>'
 }
 function home(){return `<section class="hero"><img src="treasury.svg" alt=""><div class="copy"><div class="kicker">Treasury briefing</div><h2>${leadTitle}</h2><p>${brief[depth]}</p>${tabs(levels,depth,'explain')}</div></section>`+snapshot()+interpretationPanel()+'<div class="columns">'+treasury()+calendar()+'</div>'}
 function ratePage(){
@@ -89,8 +99,16 @@ function economy(){
      <small>Released ${report.date} · Covers ${report.period}</small>
      <p>${report.description}</p>
    </section>`).join('')
- return `<section class="panel"><h2>Official economic releases</h2>
-   <p>Readings as published through December 11, 2026.</p>
+ const payroll = feed.series.PAYEMS.observations
+ const [month, jobs] = payroll.at(-1)
+ const change = Math.round((jobs - payroll.at(-2)[1]) * 1000)
+ const [joblessMonth, unemployment] = feed.series.UNRATE.observations.at(-1)
+ const periodLabel = iso => new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(iso+'T00:00:00Z'))
+ return `<section class="panel"><h2>Latest labor readings</h2>
+   <p>In ${periodLabel(month)}, employers ${change === 0 ? 'reported no net change in payrolls' : (change > 0 ? 'added ' : 'shed ')+Math.abs(change).toLocaleString('en-US')+' jobs compared with the prior month'}. The unemployment rate for ${periodLabel(joblessMonth)} was ${unemployment.toFixed(1)}%.</p>
+   <p>Calculated from the latest seasonally adjusted readings, including revisions. <a href="https://www.bls.gov/news.release/empsit.htm">Latest BLS employment report and release date</a></p></section>
+   <section class="panel"><h2>Archived report summaries</h2>
+   <p>Each figure below comes from the dated release linked on its card.</p>
    <div class="reports">${rows}</div></section>
    ${treasuryBreakdown()}${snapshot(8)}`
 }

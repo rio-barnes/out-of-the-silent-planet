@@ -59,7 +59,7 @@ async function startWatchfloor() {
    const response=await fetch('watchfloor.json',{cache:'no-cache'})
    if(!response.ok) throw new Error('Snapshot unavailable')
    prepareFeed(await response.json())
-   document.querySelector('.tools span').textContent='Data edition · '+feed.asOf
+   document.querySelector('.tools span').textContent='Data checked · '+new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York',timeZoneName:'short'}).format(new Date(feed.builtAt))
    render()
  } catch {
    main.innerHTML='<section class="panel"><h2>Data could not load</h2><p>Please reload to retrieve the published snapshot.</p></section>'

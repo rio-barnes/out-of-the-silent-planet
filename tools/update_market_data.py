@@ -100,6 +100,29 @@ def direct_rates(today, missing):
             print(f"New York Fed {key}: {exc}")
     return result
 
+def update_calendar(snapshot, today):
+    import re
+    from datetime import timezone
+    try:
+        with urlopen("https://www.bls.gov/schedule/news_release/bls.ics", timeout=10) as response:
+            raw = response.read().decode("utf-8-sig")
+        raw = re.sub(r"\r?\n[ \t]", "", raw).replace("\r", "")
+        entries = []
+        for block in raw.split("BEGIN:VEVENT")[1:]:
+            event = block.split("END:VEVENT", 1)[0]
+            start = re.search(r"^DTSTART(?:;[^:\n]+)?:(\d{8}T\d{6})(Z?)$", event, re.M)
+            title = re.search(r"^SUMMARY:(.+)$", event, re.M)
+            if not start or not title:
+                continue
+            zone = ZoneInfo("America/New_York")
+            when = datetime.strptime(start[1], "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc if start[2] else zone).astimezone(zone)
+            if when.date() >= today:
+                entries.append({"at": when.isoformat(), "title": title[1].replace("\\,", ",").strip()})
+        if entries:
+            snapshot["calendar"] = sorted(entries, key=lambda item: item["at"])[:50]
+    except (OSError, ValueError) as error:
+        print(f"BLS release calendar unavailable: {error}")
+
 def refresh(path=DATA, fetch=download_series):
     snapshot = json.loads(path.read_text())
     today = datetime.now(ZoneInfo("America/New_York")).date()
@@ -111,7 +134,8 @@ def refresh(path=DATA, fetch=download_series):
         return key, {}
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows = dict(pool.map(get, snapshot["series"]))
-    needs_source_check = set()
+    # Direct publishers can post today's rate before FRED catches up.
+    needs_source_check = {key for key in rows if key.startswith("DGS") or key in {"DFII10", "SOFR", "DFF"}}
     for key, values in rows.items():
         latest_saved = max(day for day, _ in snapshot["series"][key]["observations"])
         if max(values, default="") < latest_saved:
@@ -125,6 +149,7 @@ def refresh(path=DATA, fetch=download_series):
         common = set.intersection(*(set(dict(updated["series"][key]["observations"])) for key in group))
         if len(common) < 2:
             raise ValueError("Insufficient common dates for "+", ".join(group))
+    update_calendar(updated, today)
     with tempfile.NamedTemporaryFile("w",dir=path.parent,delete=False) as out:
         json.dump(updated,out,separators=(",",":"),allow_nan=False)
     Path(out.name).replace(path)
