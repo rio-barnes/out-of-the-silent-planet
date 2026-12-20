@@ -8,24 +8,161 @@
     "retain": "Read the advice in reverse. Watch what the patient actually does after a good intention, and compare his temptation to feel superior with the resentment of excellence in the Toast.",
     "spotlight": "A man in the British Museum is following a line of thought that alarms Screwtape. Instead of arguing, the devil suggests lunch. Outside, a bus and a newspaper seller make the man’s ordinary assumptions feel solid again. He has abandoned the question without ever answering it.",
     "questions": [
-      ["Who are the Enemy and Our Father Below in Screwtape’s vocabulary?", "The Enemy is God and Our Father Below is Satan. The reader has to reverse the moral judgments of the adviser throughout the letters."],
-      ["How does Screwtape turn the patient’s first church services to Hell’s advantage?", "He directs attention to the shabby building, awkward singing and irritating people in the next pew. The patient compares them with his grand idea of what Christians ought to look like."],
-      ["How can the patient pray for his mother and still treat her badly?", "He concentrates on the faults he thinks he sees in her soul while overlooking what the actual woman needs from him at home."],
-      ["Why does Screwtape want the patient to focus on the feeling of being prayerful?", "It turns his attention back on himself. He starts judging prayer by the mood he can produce instead of attending to the person he means to address."],
-      ["What does the law of undulation explain, and why does a spiritual trough worry Screwtape?", "Human enthusiasm rises and falls. Someone who keeps choosing obedience when the feeling of God’s presence disappears is learning to act freely, which is exactly what Hell fears."],
-      ["Where should Wormwood direct the patient’s kindness and malice during the war?", "He wants kindness reserved for distant strangers and malice practiced on the people nearby. The imagined virtues then cost little while the cruelty becomes a habit."],
-      ["What does the patient enjoy about moving between his church and his sophisticated new friends?", "He takes pride in belonging to both worlds. He can feel worldly among believers and privately superior to his skeptical friends without confronting his duplicity."],
-      ["What two ordinary pleasures help the patient break out of his period of spiritual drift?", "He reads a book for sheer enjoyment and takes a long walk through country he loves. Both reconnect him with his own tastes after weeks of performing for other people."],
-      ["How does Screwtape try to spoil the patient’s discovery of humility?", "He wants him to notice how humble he has become and congratulate himself. Even pride in catching that first trace of pride can restart the cycle."],
-      ["Why does Screwtape prefer the patient to live mentally in the future?", "Imagined futures feed fear and hope detached from present duties. The present is where the patient can actually choose, give thanks or help someone."],
-      ["How does the patient’s mother illustrate gluttony despite asking for very little food?", "She insists on a small serving prepared exactly to her specifications. Her appetite governs other people’s time and labor while she thinks herself exceptionally undemanding."],
-      ["In the Toast, how does Screwtape turn a claim of equality into a temptation?", "He encourages people to treat another person’s excellence as a personal insult. Envy can then pass for a principled defense of equality."],
-      ["Why is the patient’s new Christian circle a fresh opportunity for pride?", "He can mistake the welcome he receives through the woman he loves for proof of his own spiritual distinction. Gratitude for the group turns into vanity about belonging."],
-      ["Who is listening to Screwtape in the Toast, and whom does he honor at the end?", "He addresses a graduation dinner at the Tempters’ Training College and raises his glass to Principal Slubgob and the College."],
-      ["Why does Screwtape complain about the banquet despite Hell’s success in recruiting souls?", "There are plenty of souls to eat, but many have made so few substantial choices that they are nearly flavorless. Mass success has produced disappointing fare."],
-      ["What happens to gifted pupils in the educational system Screwtape imagines in the Toast?", "Their progress is held back so that differences in achievement will be less visible. He hopes the pupils themselves will eventually be ashamed to excel."],
-      ["How does the patient’s death change the meaning of Screwtape’s affection for Wormwood?", "The patient dies in an air raid and escapes Hell. Screwtape now anticipates consuming his failed nephew, revealing the appetite behind his affectionate signatures."],
-      ["Why does the wine at the end of the Toast bring Screwtape so much pleasure?", "It blends religious opponents who despised each other and shared the same self-righteousness. Forced together without reconciliation, they go on hating each other." ]
+      [
+        "Who are the Enemy and Our Father Below in Screwtape’s vocabulary?",
+        "The Enemy is God and Our Father Below is Satan. The reader has to reverse the moral judgments of the adviser throughout the letters."
+      ],
+      [
+        "How does Screwtape turn the patient’s first church services to Hell’s advantage?",
+        "He directs attention to the shabby building, awkward singing and irritating people in the next pew. The patient compares them with his grand idea of what Christians ought to look like."
+      ],
+      [
+        "How can the patient pray for his mother and still treat her badly?",
+        "He concentrates on the faults he thinks he sees in her soul while overlooking what the actual woman needs from him at home."
+      ],
+      [
+        "Why does Screwtape want the patient to focus on the feeling of being prayerful?",
+        "It turns his attention back on himself. He starts judging prayer by the mood he can produce instead of attending to the person he means to address."
+      ],
+      [
+        "What does the law of undulation explain, and why does a spiritual trough worry Screwtape?",
+        "Human enthusiasm rises and falls. Someone who keeps choosing obedience when the feeling of God’s presence disappears is learning to act freely, which is exactly what Hell fears."
+      ],
+      [
+        "Where should Wormwood direct the patient’s kindness and malice during the war?",
+        "He wants kindness reserved for distant strangers and malice practiced on the people nearby. The imagined virtues then cost little while the cruelty becomes a habit."
+      ],
+      [
+        "What does the patient enjoy about moving between his church and his sophisticated new friends?",
+        "He takes pride in belonging to both worlds. He can feel worldly among believers and privately superior to his skeptical friends without confronting his duplicity."
+      ],
+      [
+        "What two ordinary pleasures help the patient break out of his period of spiritual drift?",
+        "He reads a book for sheer enjoyment and takes a long walk through country he loves. Both reconnect him with his own tastes after weeks of performing for other people."
+      ],
+      [
+        "How does Screwtape try to spoil the patient’s discovery of humility?",
+        "He wants him to notice how humble he has become and congratulate himself. Even pride in catching that first trace of pride can restart the cycle."
+      ],
+      [
+        "Why does Screwtape prefer the patient to live mentally in the future?",
+        "Imagined futures feed fear and hope detached from present duties. The present is where the patient can actually choose, give thanks or help someone."
+      ],
+      [
+        "How does the patient’s mother illustrate gluttony despite asking for very little food?",
+        "She insists on a small serving prepared exactly to her specifications. Her appetite governs other people’s time and labor while she thinks herself exceptionally undemanding."
+      ],
+      [
+        "In the Toast, how does Screwtape turn a claim of equality into a temptation?",
+        "He encourages people to treat another person’s excellence as a personal insult. Envy can then pass for a principled defense of equality."
+      ],
+      [
+        "Why is the patient’s new Christian circle a fresh opportunity for pride?",
+        "He can mistake the welcome he receives through the woman he loves for proof of his own spiritual distinction. Gratitude for the group turns into vanity about belonging."
+      ],
+      [
+        "Who is listening to Screwtape in the Toast, and whom does he honor at the end?",
+        "He addresses a graduation dinner at the Tempters’ Training College and raises his glass to Principal Slubgob and the College."
+      ],
+      [
+        "Why does Screwtape complain about the banquet despite Hell’s success in recruiting souls?",
+        "There are plenty of souls to eat, but many have made so few substantial choices that they are nearly flavorless. Mass success has produced disappointing fare."
+      ],
+      [
+        "What happens to gifted pupils in the educational system Screwtape imagines in the Toast?",
+        "Their progress is held back so that differences in achievement will be less visible. He hopes the pupils themselves will eventually be ashamed to excel."
+      ],
+      [
+        "How does the patient’s death change the meaning of Screwtape’s affection for Wormwood?",
+        "The patient dies in an air raid and escapes Hell. Screwtape now anticipates consuming his failed nephew, revealing the appetite behind his affectionate signatures."
+      ],
+      [
+        "Why does the wine at the end of the Toast bring Screwtape so much pleasure?",
+        "It blends religious opponents who despised each other and shared the same self-righteousness. Forced together without reconciliation, they go on hating each other."
+      ]
+    ]
+  },
+  {
+    "title": "The Great Courses: Understanding the Old Testament",
+    "author": "Robert D. Miller II",
+    "start": 8,
+    "summary": "A historical and literary introduction to the Old Testament, examining Israel’s origins, covenant traditions, monarchy, prophecy, exile, and the formation of biblical literature in its ancient Near Eastern setting.",
+    "people": "Abraham, Jacob, Joseph, Moses, Joshua, Samuel, Saul, David, Solomon, Elijah, Isaiah, Jeremiah, Ezekiel, Ezra and Nehemiah.",
+    "retain": "Distinguish biblical narrative from historical reconstruction; trace covenant, kingship, exile and restoration; recognize the different literary genres and the ancient Near Eastern context.",
+    "spotlight": "The Babylonian exile provides a crucial context for understanding how Israel’s traditions address national catastrophe, identity, covenant and hope beyond the loss of monarchy and temple.",
+    "questions": [
+      [
+        "What is the Pentateuch?",
+        "The first five books: Genesis, Exodus, Leviticus, Numbers and Deuteronomy."
+      ],
+      [
+        "What promises characterize the covenant with Abraham?",
+        "Land, descendants and blessing, including blessing extending to other peoples."
+      ],
+      [
+        "Why is the Exodus central to Israel’s identity?",
+        "It depicts deliverance from Egyptian bondage and grounds Israel’s relationship with God in liberation and covenant."
+      ],
+      [
+        "How does the Sinai covenant differ from the promises to Abraham?",
+        "Sinai emphasizes communal obligations and law alongside the relationship established through deliverance."
+      ],
+      [
+        "What is the significance of the name Israel in Jacob’s story?",
+        "Jacob receives the name after wrestling with a mysterious divine figure; it becomes the name of his descendants."
+      ],
+      [
+        "What role does Samuel play in the transition to monarchy?",
+        "He serves as prophet and judge and anoints Saul and David, while warning about royal power."
+      ],
+      [
+        "Why is the Davidic covenant important?",
+        "It promises continuity to David’s dynasty and informs later royal and messianic expectations."
+      ],
+      [
+        "What follows Solomon’s reign?",
+        "The kingdom divides into northern Israel and southern Judah."
+      ],
+      [
+        "Which empire conquered the northern kingdom in 722 BCE?",
+        "The Neo-Assyrian Empire."
+      ],
+      [
+        "What happened to Jerusalem in 586 BCE?",
+        "Babylon destroyed Jerusalem and its temple, bringing the Judahite monarchy to an end and deporting part of the population."
+      ],
+      [
+        "How did Persian rule change the circumstances of the exiles?",
+        "Cyrus’s conquest of Babylon enabled return and rebuilding, including restoration of the Jerusalem temple."
+      ],
+      [
+        "What distinguishes biblical prophecy from simple prediction?",
+        "Prophets interpret events, confront injustice and covenant violations, and articulate judgment or hope."
+      ],
+      [
+        "How does Amos connect worship and ethics?",
+        "He condemns religious observance divorced from justice and righteousness."
+      ],
+      [
+        "What does Jeremiah’s new covenant emphasize?",
+        "God’s law written on the heart and a renewed relationship with the people."
+      ],
+      [
+        "What does Ezekiel’s valley of dry bones symbolize?",
+        "The restoration of Israel from a condition portrayed as national death."
+      ],
+      [
+        "How does Job challenge a simplistic theory of retribution?",
+        "A righteous person suffers, challenging the assumption that suffering necessarily results from wrongdoing."
+      ],
+      [
+        "How do Proverbs and Ecclesiastes differ in their treatment of wisdom?",
+        "Proverbs generally offers practical patterns for flourishing; Ecclesiastes questions predictability and the permanence of human achievement."
+      ],
+      [
+        "Why compare biblical texts with other ancient Near Eastern literature?",
+        "Shared genres, imagery and institutions clarify historical context while revealing distinctive features of biblical traditions."
+      ]
     ]
   }
 ]
